@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Лиз, по уши в тебя влюблён ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a1a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="5" width="2" height="2" fill="white"/><rect x="11" y="5" width="2" height="2" fill="white"/><rect x="5" y="3" width="6" height="2" fill="white"/><rect x="1" y="7" width="14" height="2" fill="white"/><rect x="3" y="9" width="10" height="2" fill="white"/><rect x="5" y="11" width="6" height="2" fill="white"/><rect x="7" y="13" width="2" height="2" fill="white"/></svg>') 8 8, auto;
+        }
+        #heart-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            width: 90%;
+            margin: 20px auto;
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(4px);
+            border: 4px solid #ff7b89;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 123, 137, 0.5);
+            image-rendering: pixelated;
+        }
+        h1 {
+            font-size: clamp(1.8rem, 7vw, 3.2rem);
+            line-height: 1.4;
+            margin-bottom: 30px;
+            color: #fff0f5;
+            text-shadow: 0 0 5px #ff7b89, 0 0 10px #ff7b89, 0 0 20px #ff4d6d, 0 0 40px #c9184a;
+            animation: neonFlicker 3s infinite alternate;
+            letter-spacing: 2px;
+        }
+        @keyframes neonFlicker {
+            0%,19%,21%,23%,25%,54%,56%,100%{text-shadow:0 0 5px #ff7b89,0 0 10px #ff7b89,0 0 20px #ff4d6d,0 0 40px #c9184a;}
+            20%,24%,55%{text-shadow:0 0 2px #ff7b89,0 0 5px #ff7b89,0 0 10px #ff4d6d,0 0 20px #c9184a;}
+        }
+        .lyrics {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            line-height: 2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a0ffa0;
+            text-shadow: 2px 2px 0 #006000;
+            margin-bottom: 20px;
+            image-rendering: pixelated;
+        }
+        .lyrics p { margin-bottom: 15px; min-height: 2.5em; }
+        .heart {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 0 10px #ff4d6d);
+        }
+        @keyframes pulse {
+            0%{transform:scale(1);opacity:0.7;}
+            50%{transform:scale(1.15);opacity:1;}
+            100%{transform:scale(1);opacity:0.7;}
+        }
+        .music-btn {
+            font-family: 'Press Start 2P', cursive;
+            background: #2a1a3a;
+            border: 3px solid #ff7b89;
+            color: #ffb3c1;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            border-radius: 0;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff4d6d;
+            transition: all 0.1s;
+            image-rendering: pixelated;
+            margin: 15px 0;
+            text-transform: uppercase;
+        }
+        .music-btn:hover { background: #3a2a4a; color: #fff; box-shadow: 0 0 25px #ff7b89; transform: scale(1.05); }
+        .music-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 10px #ff4d6d; }
+        .secret-message {
+            position: fixed;
+            bottom: 30px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 10, 30, 0.9);
+            border: 3px solid #ffb3c1;
+            padding: 15px 25px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            color: #fff0f5;
+            text-shadow: 0 0 8px #ff4d6d;
+            z-index: 20;
+            border-radius: 0;
+            animation: floatUp 4s ease-in-out infinite;
+            white-space: nowrap;
+            box-shadow: 0 0 20px #ff7b89;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .secret-message.show { opacity: 1; }
+        @keyframes floatUp {
+            0%{transform:translateX(-50%) translateY(0);}
+            50%{transform:translateX(-50%) translateY(-10px);}
+            100%{transform:translateX(-50%) translateY(0);}
+        }
+        @media (max-width: 600px) {
+            .content { padding: 20px 10px; }
+            .lyrics { font-size: 0.9rem; line-height: 1.8; }
+            .music-btn { font-size: 0.7rem; padding: 10px 15px; }
+            .secret-message { font-size: 0.7rem; padding: 10px 15px; white-space: normal; width: 90%; text-align: center; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="heart-canvas"></canvas>
+
+    <div class="content">
+        <h1>ЛИЗ,<br>ПО УШИ В ТЕБЯ ВЛЮБЛЁН</h1>
+        <div class="lyrics">
+            <p id="line1"></p>
+            <p id="line2"></p>
+            <p id="line3"></p>
+            <p id="line4"></p>
+            <p id="line5"></p>
+        </div>
+        <div class="heart">❤️</div>
+        <button id="musicToggle" class="music-btn">▶ ВКЛЮЧИТЬ 8-BIT МУЗЫКУ</button>
+    </div>
+
+    <div id="secretMsg" class="secret-message">✨ ЭТОТ МАЛЕНЬКИЙ МИР — ДЛЯ ТЕБЯ, ЛУЧИК ✨</div>
+
+    <script>
+        (function(){
+            // ----- ХОЛСТ С СЕРДЕЧКАМИ -----
+            const canvas = document.getElementById('heart-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, hearts = [], trailParticles = [];
+            const numHearts = 120, maxTrail = 15;
+            let mouseX = -100, mouseY = -100, mouseMoved = false;
+
+            function drawPixelHeart(x, y, size, color, opacity = 1) {
+                ctx.fillStyle = color;
+                ctx.globalAlpha = opacity;
+                const s = size;
+                const heartMatrix = [
+                    [0,1,0,0,0,1,0],
+                    [1,1,1,0,1,1,1],
+                    [1,1,1,1,1,1,1],
+                    [0,1,1,1,1,1,0],
+                    [0,0,1,1,1,0,0],
+                    [0,0,0,1,0,0,0],
+                    [0,0,0,0,0,0,0]
+                ];
+                const offset = Math.floor(heartMatrix.length / 2);
+                for (let i = 0; i < heartMatrix.length; i++) {
+                    for (let j = 0; j < heartMatrix[i].length; j++) {
+                        if (heartMatrix[i][j]) {
+                            ctx.fillRect(x + (j - offset) * s, y + (i - offset) * s, s, s);
+                        }
+                    }
+                }
+                ctx.globalAlpha = 1.0;
+            }
+
+            function initHearts() {
+                hearts = [];
+                for (let i = 0; i < numHearts; i++) {
+                    hearts.push({
+                        x: Math.random() * width, y: Math.random() * height,
+                        size: Math.random() * 4 + 2, speed: Math.random() * 0.03 + 0.01,
+                        phase: Math.random() * 100, color: `hsl(${Math.random() * 20 + 340}, 80%, 70%)`
+                    });
+                }
+            }
+
+            function resizeCanvas() {
+                width = window.innerWidth; height = window.innerHeight;
+                canvas.width = width; canvas.height = height;
+                initHearts();
+            }
+
+            function drawBackground() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fillRect(0, 0, width, height);
+                const time = Date.now() / 1000;
+                hearts.forEach(h => {
+                    const opacity = 0.4 + 0.6 * Math.abs(Math.sin(time * h.speed + h.phase));
+                    drawPixelHeart(h.x, h.y, h.size, h.color, opacity);
+                });
+                trailParticles.forEach((p, idx) => {
+                    const life = 1 - (Date.now() - p.birth) / p.lifespan;
+                    if (life <= 0) { trailParticles.splice(idx, 1); return; }
+                    drawPixelHeart(p.x, p.y, p.size * life, '#ffb3c1', life * 0.8);
+                });
+                requestAnimationFrame(drawBackground);
+            }
+
+            function onMouseMove(e) {
+                mouseX = e.clientX; mouseY = e.clientY; mouseMoved = true;
+                trailParticles.push({ x: mouseX, y: mouseY, size: Math.random() * 5 + 3, birth: Date.now(), lifespan: 400 });
+                if (trailParticles.length > maxTrail) trailParticles.splice(0, trailParticles.length - maxTrail);
+            }
+
+            (function idleTrail() {
+                if (mouseMoved && trailParticles.length < 5) {
+                    trailParticles.push({ x: mouseX + (Math.random()-0.5)*10, y: mouseY + (Math.random()-0.5)*10, size: Math.random()*4+2, birth: Date.now(), lifespan: 300 });
+                }
+                requestAnimationFrame(idleTrail);
+            })();
+
+            // ----- ПЕЧАТЬ ТЕКСТА -----
+            const lines = [
+                "МЕНЯ МАНИТ КРАСОТА ТВОЯ, НАДО БЫ УСПЕТЬ...",
+                "ДО ЗАКАТА КРОВ СКОЛОТИТЬ,",
+                "ЗВЁЗДЫ С НЕБА СОБРАТЬ И ТЕБЕ ПОДАРИТЬ.",
+                "ДРОВ НАРУБИТЬ, НОЧЬЮ ОБЕРЕГАТЬ СОН.",
+                "Я ПО УШИ В ТЕБЯ ВЛЮБЛЁН, Я ПО УШИ В ТЕБЯ ВЛЮБЛЁН."
+            ];
+            const lineElements = [
+                document.getElementById('line1'), document.getElementById('line2'),
+                document.getElementById('line3'), document.getElementById('line4'), document.getElementById('line5')
+            ];
+            let currentLine = 0, currentChar = 0;
+            function typeNextChar() {
+                if (currentLine < lines.length) {
+                    if (currentChar < lines[currentLine].length) {
+                        lineElements[currentLine].textContent += lines[currentLine].charAt(currentChar);
+                        currentChar++;
+                        setTimeout(typeNextChar, 60);
+                    } else {
+                        currentLine++; currentChar = 0;
+                        setTimeout(typeNextChar, 150);
+                    }
+                }
+            }
+
+            // ----- 8-BIT МУЗЫКА (работает сразу) -----
+            let audioCtx = null, isPlaying = false, musicInterval = null, gainNode = null;
+            function initAudio() {
+                if (audioCtx) return;
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                gainNode = audioCtx.createGain();
+                gainNode.gain.value = 0.15;
+                gainNode.connect(audioCtx.destination);
+            }
+            function playNote(freq, startTime, dur) {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                osc.type = 'square';
+                osc.frequency.value = freq;
+                const noteGain = audioCtx.createGain();
+                noteGain.gain.setValueAtTime(0.1, startTime);
+                noteGain.gain.linearRampToValueAtTime(0, startTime + dur);
+                osc.connect(noteGain);
+                noteGain.connect(gainNode);
+                osc.start(startTime);
+                osc.stop(startTime + dur);
+            }
+            function startMusicLoop() {
+                if (!audioCtx) initAudio();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime, beat = 60 / 120;
+                const seq = [
+                    [220.00,0],[261.63,beat*0.5],[329.63,beat],[174.61,beat*1.5],
+                    [220.00,beat*2],[261.63,beat*2.5],[130.81,beat*3],[164.81,beat*3.5],
+                    [196.00,beat*4],[98.00,beat*4.5],[246.94,beat*5],[293.66,beat*5.5]
+                ];
+                seq.forEach(n => playNote(n[0], now + n[1], beat*0.4));
+                // бас
+                [[110,0],[87.31,beat*2],[65.41,beat*4],[49,beat*6]].forEach(b => playNote(b[0], now + b[1], beat*0.8));
+                musicInterval = setTimeout(() => { if (isPlaying) startMusicLoop(); }, beat * 8 * 1000);
+            }
+            function toggleMusic() {
+                const btn = document.getElementById('musicToggle');
+                if (!isPlaying) {
+                    initAudio();
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().then(() => { isPlaying = true; btn.textContent = '⏸ ВЫКЛЮЧИТЬ МУЗЫКУ'; startMusicLoop(); });
+                    } else {
+                        isPlaying = true; btn.textContent = '⏸ ВЫКЛЮЧИТЬ МУЗЫКУ'; startMusicLoop();
+                    }
+                } else {
+                    isPlaying = false; btn.textContent = '▶ ВКЛЮЧИТЬ 8-BIT МУЗЫКУ';
+                    if (musicInterval) clearTimeout(musicInterval);
+                    if (audioCtx) audioCtx.suspend();
+                }
+            }
+
+            // ----- СЕКРЕТНОЕ СООБЩЕНИЕ -----
+            function showSecretMessage() { document.getElementById('secretMsg').classList.add('show'); }
+
+            // ----- ЗАПУСК -----
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('mousemove', onMouseMove);
+            resizeCanvas();
+            requestAnimationFrame(drawBackground);
+            setTimeout(typeNextChar, 500);
+            setTimeout(showSecretMessage, 6000);
+            document.getElementById('musicToggle').addEventListener('click', toggleMusic);
+        })();
+    </script>
+</body>
+</html>
